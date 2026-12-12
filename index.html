@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационный сайт детейлинг-центра BLACK AUTO. Услуги и калькулятор стоимости.">
+  <title>BLACK AUTO — демо детейлинг-центра</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#top">BLACK <span>AUTO</span></a>
+    <nav aria-label="Навигация">
+      <a href="#services">Услуги</a>
+      <a href="#calculator">Калькулятор</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Детейлинг-центр · Нальчик</p>
+        <h1>BLACK <span>AUTO</span></h1>
+        <p>Профессиональный уход за автомобилем и защита кузова.</p>
+        <div class="hero-actions">
+          <a class="button" href="#calculator">Рассчитать стоимость</a>
+          <a class="secondary" href="#booking">Попробовать запись</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="services">
+      <h2>Услуги</h2>
+      <div class="services">
+        <article><h3>Полировка кузова</h3><p>Восстановление блеска и уменьшение видимости мелких царапин.</p><strong>от 9 000 ₽</strong></article>
+        <article><h3>Керамическое покрытие</h3><p>Защитный слой, который упрощает уход за лакокрасочным покрытием.</p><strong>от 15 000 ₽</strong></article>
+        <article><h3>Химчистка салона</h3><p>Глубокая очистка сидений, ковров, обивки и салонного пластика.</p><strong>от 7 000 ₽</strong></article>
+      </div>
+    </section>
+    <section class="wrap section split" id="calculator">
+      <div><h2>Расчёт стоимости</h2><p>Цены приведены для демонстрации калькулятора.</p></div>
+      <form id="estimate" class="panel">
+        <label for="car">Класс автомобиля</label>
+        <select id="car">
+          <option value="1">Седан или хэтчбек</option>
+          <option value="1.2">Кроссовер</option>
+          <option value="1.4">Большой внедорожник</option>
+        </select>
+        <fieldset>
+          <legend>Выберите услуги</legend>
+          <label><input type="checkbox" name="service" value="9000" checked> Полировка кузова</label>
+          <label><input type="checkbox" name="service" value="15000"> Керамическое покрытие</label>
+          <label><input type="checkbox" name="service" value="7000"> Химчистка салона</label>
+        </fieldset>
+        <output id="total" for="car">9 000 ₽</output>
+      </form>
+    </section>
+    <section class="wrap section split" id="booking">
+      <div><h2>Демо-запись</h2><p>Выберите дату и время, чтобы проверить, как работает форма. Заявка остаётся в этом окне.</p></div>
+      <form id="booking-form" class="panel">
+        <label for="date">Дата визита</label>
+        <input id="date" type="date" required>
+        <label for="time">Время визита</label>
+        <select id="time" required>
+          <option value="">Выберите время</option>
+          <option>10:00</option>
+          <option>12:00</option>
+          <option>14:00</option>
+          <option>16:00</option>
+        </select>
+        <button type="submit" class="button">Проверить запись</button>
+        <p id="booking-result" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://muhamed767.github.io/portfolio/#work">Вернуться к портфолио Мухаммада</a></footer>
+</body>
+</html>

@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  color: #f7f6f4;
+  background: #101010;
+  font: 16px/1.5 system-ui, sans-serif;
+  scroll-behavior: smooth;
+  --accent: #ff6a2a;
+  --muted: #bbb;
+  --border: #343434;
+}
+
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid #ff9365; outline-offset: 4px; }
+
+.wrap {
+  width: min(1120px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 78px;
+}
+
+nav, .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 850;
+  font-style: italic;
+}
+
+.brand span, h1 span, .eyebrow, output {
+  color: var(--accent);
+}
+
+.hero {
+  background:
+    linear-gradient(90deg, #0b0b0b 21%, #111111e8 43%, #1112),
+    url("assets/porsche.webp") right center / auto 105% no-repeat #141414;
+  border-block: 1px solid var(--border);
+}
+
+.hero-inner {
+  min-height: 455px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-block: 50px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  line-height: .96;
+  letter-spacing: -.075em;
+  font-style: italic;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  letter-spacing: -.045em;
+}
+
+p { color: var(--muted); }
+.hero p:not(.eyebrow) { max-width: 32ch; margin-bottom: 30px; }
+.button, .secondary {
+  display: inline-block;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+}
+.button { background: var(--accent); color: #19110b; cursor: pointer; }
+.secondary { border-color: #888; }
+
+.section { padding-block: 60px; }
+.services, .split { display: grid; gap: 18px; }
+.services { grid-template-columns: repeat(3, 1fr); }
+.split { grid-template-columns: .9fr 1.1fr; border-top: 1px solid var(--border); }
+.services article, .panel {
+  border: 1px solid var(--border);
+  background: #181818;
+  border-radius: 12px;
+  padding: 20px;
+}
+.services h3 { margin-top: 0; }
+.services strong { color: var(--accent); }
+
+.panel { display: grid; gap: 13px; }
+.panel p { margin: 0; }
+select, input[type="date"] {
+  width: 100%;
+  border: 1px solid #565656;
+  border-radius: 7px;
+  background: #222;
+  color: inherit;
+  padding: 9px;
+  font: inherit;
+}
+fieldset { display: grid; gap: 8px; border: 1px solid #565656; }
+input[type="checkbox"] { accent-color: var(--accent); }
+output { font-size: 1.55rem; font-weight: 750; }
+
+footer {
+  padding-block: 26px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 740px) {
+  .services, .split { grid-template-columns: 1fr; }
+  .hero { background-position: center, right bottom; }
+  .hero-inner { min-height: 400px; }
+  .section { padding-block: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
