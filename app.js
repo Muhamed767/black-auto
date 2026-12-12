@@ -1,12 +1,27 @@
 'use strict';
 
+const categoryButtons = [...document.querySelectorAll('[data-filter]')];
+const serviceCards = [...document.querySelectorAll('[data-category]')];
+
+function filterServices(category) {
+  categoryButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+  });
+
+  serviceCards.forEach(card => {
+    card.hidden = category !== 'all' && card.dataset.category !== category;
+  });
+}
+
+categoryButtons.forEach(button => {
+  button.addEventListener('click', () => filterServices(button.dataset.filter));
+});
+
 const estimate = document.querySelector('#estimate');
 const carClass = document.querySelector('#car');
 const total = document.querySelector('#total');
-const booking = document.querySelector('#booking-form');
-const dateField = document.querySelector('#date');
-const timeField = document.querySelector('#time');
-const bookingResult = document.querySelector('#booking-result');
+const contact = document.querySelector('#send-estimate');
+const telegram = 'https://t.me/Prog767';
 
 const currency = new Intl.NumberFormat('ru-RU', {
   style: 'currency',
@@ -16,30 +31,37 @@ const currency = new Intl.NumberFormat('ru-RU', {
 
 function updateEstimate() {
   const services = [...estimate.querySelectorAll('input[name="service"]:checked')];
+  if (!services.length) {
+    total.value = 'Выберите услуги';
+    contact.href = telegram;
+    return;
+  }
+
   const basePrice = services.reduce((sum, service) => sum + Number(service.value), 0);
-  total.value = services.length
-    ? currency.format(basePrice * Number(carClass.value))
-    : 'Выберите хотя бы одну услугу';
+  const sum = currency.format(basePrice * Number(carClass.value));
+  const names = services.map(service => service.closest('label').textContent.trim());
+  const message = [
+    'Здравствуйте! Хочу уточнить стоимость детейлинга.',
+    `Автомобиль: ${carClass.selectedOptions[0].textContent}.`,
+    `Услуги: ${names.join(', ')}.`,
+    `Расчёт на сайте: ${sum}.`
+  ].join('\n');
+
+  total.value = `от ${sum}`;
+  contact.href = `${telegram}?text=${encodeURIComponent(message)}`;
 }
 
-function localDateValue(date) {
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
-}
-
-dateField.min = localDateValue(new Date());
 estimate.addEventListener('change', updateEstimate);
 estimate.addEventListener('submit', event => event.preventDefault());
+
+document.querySelectorAll('[data-service]').forEach(button => {
+  button.addEventListener('click', () => {
+    const field = document.getElementById(button.dataset.service);
+    field.checked = true;
+    updateEstimate();
+    document.querySelector('#calculator').scrollIntoView();
+    field.focus({ preventScroll: true });
+  });
+});
+
 updateEstimate();
-
-booking.addEventListener('input', () => {
-  bookingResult.textContent = '';
-});
-
-booking.addEventListener('submit', event => {
-  event.preventDefault();
-  const date = new Date(`${dateField.value}T12:00:00`);
-  const formattedDate = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long' }).format(date);
-  bookingResult.textContent = `Демо-заявка на ${formattedDate}, ${timeField.value}. Данные не отправлены.`;
-});

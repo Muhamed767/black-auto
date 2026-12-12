@@ -1,77 +1,164 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Демонстрационный сайт детейлинг-центра BLACK AUTO. Услуги и калькулятор стоимости.">
-  <title>BLACK AUTO — демо детейлинг-центра</title>
+  <meta name="theme-color" content="#0c0c0d">
+  <meta name="description" content="BLACK AUTO в Нальчике. Детейлинг кузова и салона, калькулятор стоимости и связь в Telegram.">
+  <title>BLACK AUTO — детейлинг в Нальчике</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="wrap">
-    <a class="brand" href="#top">BLACK <span>AUTO</span></a>
-    <nav aria-label="Навигация">
-      <a href="#services">Услуги</a>
-      <a href="#calculator">Калькулятор</a>
-    </nav>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="BLACK AUTO, на главную">
+        <img src="assets/mark.svg" alt="" width="42" height="28">
+        <span>BLACK AUTO</span>
+      </a>
+      <nav aria-label="Навигация">
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#questions">Вопросы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div class="header-contact">
+        <span class="city">Нальчик</span>
+        <a class="button outline compact" href="https://t.me/Prog767" target="_blank" rel="noopener noreferrer">Связаться</a>
+      </div>
+    </div>
   </header>
-  <main>
-    <section class="hero" id="top">
+
+  <main id="main">
+    <section class="hero" aria-labelledby="main-title">
+      <img class="hero-photo" src="assets/hero.webp" alt="" fetchpriority="high" width="818" height="466">
       <div class="wrap hero-inner">
-        <p class="eyebrow">Детейлинг-центр · Нальчик</p>
-        <h1>BLACK <span>AUTO</span></h1>
-        <p>Профессиональный уход за автомобилем и защита кузова.</p>
-        <div class="hero-actions">
-          <a class="button" href="#calculator">Рассчитать стоимость</a>
-          <a class="secondary" href="#booking">Попробовать запись</a>
+        <p class="eyebrow">Детейлинг-центр</p>
+        <h1 id="main-title">BLACK <span>AUTO</span></h1>
+        <p class="lead">Профессиональный уход за автомобилем и защита кузова в Нальчике.</p>
+        <div class="actions">
+          <a class="button primary" href="https://t.me/Prog767" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+          <a class="button outline" href="#calculator">Рассчитать стоимость</a>
         </div>
       </div>
     </section>
-    <section class="wrap section" id="services">
-      <h2>Услуги</h2>
-      <div class="services">
-        <article><h3>Полировка кузова</h3><p>Восстановление блеска и уменьшение видимости мелких царапин.</p><strong>от 9 000 ₽</strong></article>
-        <article><h3>Керамическое покрытие</h3><p>Защитный слой, который упрощает уход за лакокрасочным покрытием.</p><strong>от 15 000 ₽</strong></article>
-        <article><h3>Химчистка салона</h3><p>Глубокая очистка сидений, ковров, обивки и салонного пластика.</p><strong>от 7 000 ₽</strong></article>
+
+    <section class="wrap section" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <h2 id="services-title">Наши услуги</h2>
+        <div class="filters" role="group" aria-label="Категории услуг">
+          <button type="button" data-filter="all" aria-pressed="true">Все услуги</button>
+          <button type="button" data-filter="body" aria-pressed="false">Кузов</button>
+          <button type="button" data-filter="interior" aria-pressed="false">Салон</button>
+          <button type="button" data-filter="care" aria-pressed="false">Мойка и уход</button>
+        </div>
+      </div>
+      <div class="service-grid">
+        <article class="service-card" data-category="body">
+          <img src="assets/film.webp" alt="Нанесение защитной плёнки на кузов" width="500" height="333" loading="lazy">
+          <div class="service-copy">
+            <h3>Защитная плёнка</h3>
+            <p>Оклейка зон риска, чтобы защитить краску от сколов и потёртостей.</p>
+            <div class="card-bottom"><strong>от 35 000 ₽</strong><button type="button" data-service="film">В калькулятор</button></div>
+          </div>
+        </article>
+        <article class="service-card" data-category="body">
+          <img src="assets/polish.webp" alt="Полировка лакокрасочного покрытия" width="500" height="333" loading="lazy">
+          <div class="service-copy">
+            <h3>Полировка кузова</h3>
+            <p>Убираем мелкие следы эксплуатации и возвращаем кузову блеск.</p>
+            <div class="card-bottom"><strong>от 9 000 ₽</strong><button type="button" data-service="polish">В калькулятор</button></div>
+          </div>
+        </article>
+        <article class="service-card" data-category="body">
+          <img src="assets/ceramic.webp" alt="Средство для нанесения керамического покрытия" width="500" height="333" loading="lazy">
+          <div class="service-copy">
+            <h3>Керамическое покрытие</h3>
+            <p>Защищаем поверхность от загрязнений и упрощаем последующие мойки.</p>
+            <div class="card-bottom"><strong>от 15 000 ₽</strong><button type="button" data-service="ceramic">В калькулятор</button></div>
+          </div>
+        </article>
+        <article class="service-card" data-category="interior">
+          <img src="assets/interior.webp" alt="Очистка кожаного сиденья" width="500" height="333" loading="lazy">
+          <div class="service-copy">
+            <h3>Химчистка салона</h3>
+            <p>Глубокая очистка сидений, обивки, ковров и пластика.</p>
+            <div class="card-bottom"><strong>от 7 000 ₽</strong><button type="button" data-service="interior">В калькулятор</button></div>
+          </div>
+        </article>
+        <article class="service-card" data-category="care">
+          <img src="assets/wash.webp" alt="Бесконтактная мойка кузова" width="500" height="333" loading="lazy">
+          <div class="service-copy">
+            <h3>Детейлинг-мойка</h3>
+            <p>Моем кузов, проёмы и диски, затем сушим поверхность без разводов.</p>
+            <div class="card-bottom"><strong>от 2 000 ₽</strong><button type="button" data-service="wash">В калькулятор</button></div>
+          </div>
+        </article>
+        <article class="service-card" data-category="care">
+          <img src="assets/wheels.webp" alt="Очистка колёсного диска кистью" width="500" height="333" loading="lazy">
+          <div class="service-copy">
+            <h3>Глубокая очистка дисков</h3>
+            <p>Удаляем тормозную пыль и въевшиеся загрязнения с колёсных дисков.</p>
+            <div class="card-bottom"><strong>от 2 500 ₽</strong><button type="button" data-service="wheels">В калькулятор</button></div>
+          </div>
+        </article>
       </div>
     </section>
-    <section class="wrap section split" id="calculator">
-      <div><h2>Расчёт стоимости</h2><p>Цены приведены для демонстрации калькулятора.</p></div>
-      <form id="estimate" class="panel">
-        <label for="car">Класс автомобиля</label>
-        <select id="car">
-          <option value="1">Седан или хэтчбек</option>
-          <option value="1.2">Кроссовер</option>
-          <option value="1.4">Большой внедорожник</option>
-        </select>
-        <fieldset>
-          <legend>Выберите услуги</legend>
-          <label><input type="checkbox" name="service" value="9000" checked> Полировка кузова</label>
-          <label><input type="checkbox" name="service" value="15000"> Керамическое покрытие</label>
-          <label><input type="checkbox" name="service" value="7000"> Химчистка салона</label>
-        </fieldset>
-        <output id="total" for="car">9 000 ₽</output>
-      </form>
+
+    <section class="section band" id="calculator" aria-labelledby="calculator-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="calculator-title">Калькулятор стоимости</h2>
+          <p>Выберите класс автомобиля и нужные услуги. Цены ориентировочные, окончательную стоимость уточняйте в Telegram.</p>
+        </div>
+        <form class="panel" id="estimate">
+          <label for="car">Класс автомобиля</label>
+          <select id="car">
+            <option value="1">Седан или хэтчбек</option>
+            <option value="1.2">Кроссовер</option>
+            <option value="1.4">Большой внедорожник</option>
+          </select>
+          <fieldset>
+            <legend>Услуги</legend>
+            <label><input type="checkbox" name="service" value="35000" id="film"> Защитная плёнка</label>
+            <label><input type="checkbox" name="service" value="9000" id="polish"> Полировка кузова</label>
+            <label><input type="checkbox" name="service" value="15000" id="ceramic"> Керамическое покрытие</label>
+            <label><input type="checkbox" name="service" value="7000" id="interior"> Химчистка салона</label>
+            <label><input type="checkbox" name="service" value="2000" id="wash"> Детейлинг-мойка</label>
+            <label><input type="checkbox" name="service" value="2500" id="wheels"> Очистка дисков</label>
+          </fieldset>
+          <div class="estimate-footer">
+            <div><p>Предварительная стоимость</p><output id="total" aria-live="polite">Выберите услуги</output></div>
+            <a class="button primary" id="send-estimate" href="https://t.me/Prog767" target="_blank" rel="noopener noreferrer">Обсудить в Telegram</a>
+          </div>
+        </form>
+      </div>
     </section>
-    <section class="wrap section split" id="booking">
-      <div><h2>Демо-запись</h2><p>Выберите дату и время, чтобы проверить, как работает форма. Заявка остаётся в этом окне.</p></div>
-      <form id="booking-form" class="panel">
-        <label for="date">Дата визита</label>
-        <input id="date" type="date" required>
-        <label for="time">Время визита</label>
-        <select id="time" required>
-          <option value="">Выберите время</option>
-          <option>10:00</option>
-          <option>12:00</option>
-          <option>14:00</option>
-          <option>16:00</option>
-        </select>
-        <button type="submit" class="button">Проверить запись</button>
-        <p id="booking-result" role="status"></p>
-      </form>
+
+    <section class="wrap section split" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Частые вопросы</h2>
+      <div class="faq">
+        <details><summary>Как узнать точную стоимость?</summary><p>Напишите в Telegram, укажите марку и модель автомобиля и приложите фото кузова или салона. По ним можно уточнить объём работ.</p></details>
+        <details><summary>Чем плёнка отличается от керамики?</summary><p>Плёнка помогает защитить лак от сколов и царапин. Керамика придаёт блеск и упрощает уход за кузовом.</p></details>
+        <details><summary>Как договориться о визите?</summary><p>Свяжитесь в Telegram, чтобы уточнить свободное время и место встречи.</p></details>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div><h2 id="contact-title">Свяжитесь с нами</h2><p>Нальчик · Подскажем, какой уход подойдёт вашему автомобилю.</p></div>
+        <div class="contact-actions">
+          <a class="button primary" href="https://t.me/Prog767" target="_blank" rel="noopener noreferrer">Telegram @Prog767</a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="wrap"><a href="https://muhamed767.github.io/portfolio/#work">Вернуться к портфолио Мухаммада</a></footer>
+
+  <footer class="wrap footer">
+    <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="24"><span>BLACK AUTO</span></a>
+    <a href="https://muhamed767.github.io/portfolio/#work">Портфолио Мухаммада</a>
+  </footer>
 </body>
 </html>
